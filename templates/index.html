@@ -1,0 +1,173 @@
+{% extends "base.html" %}
+{% block title %}Minhas tarefas | EsToDoList{% endblock %}
+
+{% block content %}
+<main class="max-w-5xl mx-auto px-4 py-6">
+
+  <div class="flex items-center justify-between mb-4">
+    <h2 class="text-2xl font-bold mb-4">Minhas tarefas</h2>
+
+    <a href="/adicionar"
+       class="px-4 py-3 rounded-lg bg-[#829DBB] text-[#20252C]
+              font-semibold hover:bg-[#91AAC5] transition-colors">
+      Nova Tarefa
+    </a>
+  </div>
+
+  <ul class="space-y-3">
+
+    {% for tarefa in tarefas %}
+
+    <li class="bg-[#323B46] rounded-xl shadow-lg p-4 flex flex-col gap-3
+               sm:flex-row sm:items-center sm:justify-between">
+
+      <div class="space-y-2 sm:flex-1">
+
+        <span class="block font-medium
+          {% if tarefa.status == 'CONCLUIDA' %}
+            line-through text-[#AAB6C4]
+          {% endif %}">
+
+          {{ tarefa.nome_tarefa }}
+
+        </span>
+
+        {% if tarefa.descricao %}
+          <p class="text-sm text-[#AAB6C4]">
+            {{ tarefa.descricao }}
+          </p>
+        {% endif %}
+
+        <div class="flex flex-wrap items-center gap-2 text-sm">
+
+          <!-- Categoria -->
+          <span class="px-2 py-1 rounded-full bg-[#414D5B] text-[#D5DFE9]">
+            {{ tarefa.categoria }}
+          </span>
+
+          <!-- Data -->
+          <span class="text-[#AAB6C4]">
+            {{ tarefa.data_prazo.strftime("%d/%m/%Y") }}
+          </span>
+
+          <!-- Prioridade -->
+          <span class="px-2 py-1 rounded-full
+            {% if tarefa.prioridade == 'ALTA' %}
+              bg-[#68474C] text-[#F0DADD]
+            {% elif tarefa.prioridade == 'MEDIA' %}
+              bg-[#66583F] text-[#F0E5C8]
+            {% else %}
+              bg-[#405B4D] text-[#D6E9DC]
+            {% endif %}">
+
+            Prioridade
+
+            {% if tarefa.prioridade == 'ALTA' %}
+              Alta
+            {% elif tarefa.prioridade == 'MEDIA' %}
+              Média
+            {% else %}
+              Baixa
+            {% endif %}
+
+          </span>
+
+          <!-- Status -->
+          <span class="px-2 py-1 rounded-full
+            {% if tarefa.status == 'CONCLUIDA' %}
+              bg-[#405B68] text-[#D7E8F0]
+            {% elif tarefa.status == 'NÃO REALIZADO' %}
+              bg-[#68474C] text-[#F0DADD]
+            {% else %}
+              bg-[#414D5B] text-[#D5DFE9]
+            {% endif %}">
+
+            {{ tarefa.status }}
+
+          </span>
+
+        </div>
+      </div>
+
+      <!-- Botões de ação -->
+      <div class="flex gap-2">
+
+        {% if tarefa.status != 'CONCLUIDA' %}
+
+          <form action="/concluir/{{ tarefa.idtarefa }}"
+                method="post"
+                class="flex-1 sm:flex-none">
+
+            <button type="submit"
+                    class="w-full px-4 py-3 rounded-lg
+                           bg-[#405B4D] text-[#D6E9DC]
+                           hover:bg-[#4D6B59] transition-colors">
+              Concluir
+            </button>
+
+          </form>
+
+        {% else %}
+
+          <form action="/PENDENTE/{{ tarefa.idtarefa }}"
+                method="post"
+                class="flex-1 sm:flex-none">
+
+            <button type="submit"
+                    class="w-full px-4 py-3 rounded-lg
+                           bg-[#405B68] text-[#D7E8F0]
+                           hover:bg-[#4C6B7A] transition-colors">
+              Reabrir
+            </button>
+
+          </form>
+
+        {% endif %}
+
+        <!-- Editar -->
+        <a href="/editar/{{ tarefa.idtarefa }}"
+           class="flex-1 sm:flex-none px-4 py-3 rounded-lg text-center
+                  bg-[#829DBB] text-[#20252C]
+                  hover:bg-[#91AAC5] transition-colors">
+
+          Editar
+
+        </a>
+
+        <!-- Excluir -->
+        <a href="/excluir/{{ tarefa.idtarefa }}"
+           class="flex-1 sm:flex-none px-4 py-3 rounded-lg text-center
+                  bg-[#77575B] text-[#E8EDF3]
+                  hover:bg-[#89676B] transition-colors">
+
+          Excluir
+
+        </a>
+
+      </div>
+
+    </li>
+
+    {% else %}
+
+    <!-- Lista vazia -->
+    <li class="bg-[#323B46] rounded-xl shadow-lg p-6 text-center text-[#AAB6C4]">
+
+      Nenhuma tarefa por aqui. Que tal adicionar a primeira?
+
+    </li>
+
+    {% endfor %}
+
+  </ul>
+
+  <!-- Contador -->
+  <p class="mt-4 text-sm text-[#AAB6C4]">
+
+    {{ tarefas | selectattr("status", "equalto", "PENDENTE") | list | length }}
+    tarefas pendentes
+
+  </p>
+
+</main>
+{% endblock %}

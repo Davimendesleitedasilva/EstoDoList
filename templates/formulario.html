@@ -1,0 +1,166 @@
+{% extends 'base.html' %}
+
+{% block title %}Tarefa | EsToDoList{% endblock %}
+
+{% block content %}
+
+<main class="max-w-xl mx-auto px-4 py-8">
+
+  <form method="post"
+        class="bg-[#323B46] text-[#E8EDF3] rounded-xl shadow-lg p-6 space-y-4">
+
+    <h2 class="text-xl font-bold">
+
+      {% if 'editar' in request.path %}
+        Editar Tarefa
+      {% else %}
+        Nova Tarefa
+      {% endif %}
+
+    </h2>
+
+    <!-- Mensagens de erro -->
+    {% if erros %}
+
+      <ul class="bg-[#68474C] text-[#F0DADD] rounded-lg px-4 py-3 space-y-1">
+
+        {% for erro in erros %}
+          <li>{{ erro }}</li>
+        {% endfor %}
+
+      </ul>
+
+    {% endif %}
+
+    <!-- Nome -->
+    <label for="nome_tarefa" class="block font-medium">
+      Nome
+    </label>
+
+    <input
+      type="text"
+      id="nome_tarefa"
+      name="nome_tarefa"
+      value="{{ dados.nome_tarefa }}"
+      required
+      class="w-full bg-[#20252C] text-[#E8EDF3]
+             border border-[#3B4653] rounded-lg p-3
+             placeholder:text-[#AAB6C4]
+             focus:outline-none focus:ring-2 focus:ring-[#829DBB]"
+    >
+
+    <!-- Descrição -->
+    <label for="descricao" class="block font-medium">
+      Descrição
+    </label>
+
+    <textarea
+      id="descricao"
+      name="descricao"
+      rows="3"
+      class="w-full bg-[#20252C] text-[#E8EDF3]
+             border border-[#3B4653] rounded-lg p-3
+             placeholder:text-[#AAB6C4]
+             focus:outline-none focus:ring-2 focus:ring-[#829DBB]"
+    >{{ dados.descricao or "" }}</textarea>
+
+    <!-- Categoria -->
+    <label for="categoria" class="block font-medium">
+      Categoria
+    </label>
+
+    <select
+      id="categoria"
+      name="categoria"
+      required
+      class="w-full bg-[#20252C] text-[#E8EDF3]
+             border border-[#3B4653] rounded-lg p-3
+             focus:outline-none focus:ring-2 focus:ring-[#829DBB]"
+    >
+
+      {% for c in categorias %}
+
+        <option value="{{ c }}"
+          {% if dados.categoria == c %}selected{% endif %}>
+          {{ c }}
+        </option>
+
+      {% endfor %}
+
+    </select>
+
+    <!-- Prazo -->
+    <label for="data_prazo" class="block font-medium">
+      Prazo
+    </label>
+
+    <input
+      type="date"
+      id="data_prazo"
+      name="data_prazo"
+      value="{{ dados.data_prazo }}"
+      required
+      class="w-full bg-[#20252C] text-[#E8EDF3]
+             border border-[#3B4653] rounded-lg p-3
+             focus:outline-none focus:ring-2 focus:ring-[#829DBB]"
+    >
+
+    <!-- Prioridade -->
+    <label for="prioridade" class="block font-medium">
+      Prioridade
+    </label>
+
+    <select
+      id="prioridade"
+      name="prioridade"
+      required
+      class="w-full bg-[#20252C] text-[#E8EDF3]
+             border border-[#3B4653] rounded-lg p-3
+             focus:outline-none focus:ring-2 focus:ring-[#829DBB]"
+    >
+
+      <option value="ALTA"
+        {% if dados.prioridade == "ALTA" %}selected{% endif %}>
+        Alta
+      </option>
+
+      <option value="MEDIA"
+        {% if dados.prioridade == "MEDIA" %}selected{% endif %}>
+        Média
+      </option>
+
+      <option value="BAIXA"
+        {% if dados.prioridade == "BAIXA" %}selected{% endif %}>
+        Baixa
+      </option>
+
+    </select>
+
+    <!-- Botões -->
+    <div class="flex gap-2">
+
+      <button
+        type="submit"
+        class="flex-1 bg-[#829DBB] text-[#20252C]
+               rounded-lg p-3 font-semibold
+               hover:bg-[#91AAC5] transition-colors"
+      >
+        Salvar
+      </button>
+
+      <a
+        href="/"
+        class="flex-1 text-center rounded-lg p-3
+               bg-[#414D5B] text-[#E8EDF3]
+               hover:bg-[#4D5A68] transition-colors"
+      >
+        Cancelar
+      </a>
+
+    </div>
+
+  </form>
+
+</main>
+
+{% endblock %}

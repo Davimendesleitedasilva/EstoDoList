@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <title>{% block title %}EsToDoList{% endblock %}</title>
+</head>
+
+<body class="bg-[#20252C] text-[#E8EDF3] min-h-screen">
+
+  <!-- Cabeçalho -->
+  <header class="bg-[#282F38] text-[#E8EDF3]">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
+
+      <h1 class="text-xl md:text-3xl font-bold">
+        EsToDo<span class="text-[#829DBB]">List</span>
+      </h1>
+
+      {% if session.logado %}
+        <a href="/logout"
+           class="text-sm text-[#AAB6C4] hover:text-[#E8EDF3] underline transition-colors">
+          Sair
+        </a>
+      {% endif %}
+
+    </div>
+  </header>
+
+  {% block content %}
+  {% endblock %}
+
+</body>
+</html>
+

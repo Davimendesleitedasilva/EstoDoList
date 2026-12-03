@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Login | EsToDoList{% endblock %}
+
+{% block content %}
+
+<main class="max-w-sm mx-auto px-4 py-10">
+
+  <form action="/login" method="post"
+        class="bg-[#323B46] text-[#E8EDF3] rounded-xl shadow-lg p-6 space-y-4">
+
+    <h2 class="text-xl font-bold">
+      Entre com suas credenciais
+    </h2>
+
+    <!-- Mensagem de erro -->
+    {% if msgerro %}
+      <p class="bg-[#68474C] text-[#F0DADD] rounded-lg px-3 py-2">
+        {{ msgerro }}
+      </p>
+    {% endif %}
+
+    <!-- E-mail -->
+    <label for="email" class="block text-sm font-medium">
+      E-mail
+    </label>
+
+    <input
+      type="email"
+      id="email"
+      name="email"
+      required
+      class="w-full bg-[#20252C] text-[#E8EDF3]
+             placeholder:text-[#AAB6C4]
+             border border-[#3B4653] rounded-lg px-3 py-3
+             focus:outline-none focus:ring-2 focus:ring-[#829DBB]"
+    >
+
+    <!-- Senha -->
+    <label for="senha" class="block text-sm font-medium">
+      Senha
+    </label>
+
+    <input
+      type="password"
+      id="senha"
+      name="senha"
+      required
+      class="w-full bg-[#20252C] text-[#E8EDF3]
+             placeholder:text-[#AAB6C4]
+             border border-[#3B4653] rounded-lg px-3 py-3
+             focus:outline-none focus:ring-2 focus:ring-[#829DBB]"
+    >
+
+    <!-- Botão Entrar -->
+    <button
+      type="submit"
+      class="w-full bg-[#829DBB] text-[#20252C] rounded-lg
+             px-4 py-3 font-semibold
+             hover:bg-[#91AAC5] transition-colors"
+    >
+      Entrar
+    </button>
+
+  </form>
+
+</main>
+
+{% endblock %}

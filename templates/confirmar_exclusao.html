@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+    <form action="/excluir/{{ tarefa.idtarefa }}" method="post" class="max-w-sm mx-auto mt-10 bg-[#323B46] text-[#E8EDF3]
+             rounded-xl shadow-lg p-6 space-y-4">
+
+        <h2 class="text-xl font-bold">
+            Excluir esta tarefa?
+        </h2>
+
+        <p class="text-[#AAB6C4]">
+            {{ tarefa.nome_tarefa }}
+        </p>
+
+        <button type="submit" class="w-full bg-[#77575B] text-[#E8EDF3]
+               rounded-lg p-3 font-semibold
+               hover:bg-[#89676B] transition-colors">
+            Sim, excluir
+        </button>
+
+        <a href="/" class="block text-center text-[#AAB6C4]
+               hover:text-[#E8EDF3] underline">
+            Cancelar
+        </a>
+
+    </form>
+
+{% endblock %}

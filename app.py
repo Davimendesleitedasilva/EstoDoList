@@ -20,7 +20,7 @@ app = Flask(__name__)
 app.secret_key = 'senai'
 
 # Dados de acesso do administrador
-ADMIN_EMAIL = 'davi@admin.com'
+ADMIN_EMAIL = 'davi.mendes.senai@gmail.com'
 ADMIN_SENHA = 'enter'
 
 # Lista de categorias disponíveis para as tarefas
